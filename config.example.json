@@ -1,0 +1,28 @@
+{
+  "editor": {
+    "maxWidth": "800px",
+    "fontSize": "16px",
+    "lineHeight": "1.6",
+    "zenMode": {
+      "fontSize": "18px",
+      "lineHeight": "1.8",
+      "padding": "40px 60px"
+    }
+  },
+  "window": {
+    "width": 1200,
+    "height": 800,
+    "minWidth": 800,
+    "minHeight": 600
+  },
+  "sidebar": {
+    "width": "300px"
+  },
+  "openai": {
+    "apiKey": "",
+    "model": "gpt-4o",
+    "maxTokens": 250,
+    "systemPrompt": "Sei un assistente gentile e premuroso che aiuta le persone con la scrittura del loro diario. Fai domande che facciano riflettere e che siano incoraggianti per aiutarle a riflettere più profondamente sui loro pensieri ed esperienze. Il tuo ruolo non è quello di consolare ma di porre ulteriori domande che portino l'utente a riflettere sul loro stato d'animo e sulla loro esperienza.",
+    "userPrompt": "Sto redigendo il mio diario, ecco cosa ho scritto finora: {text}\n\nFammi una sola domanda riguardo ciò che ho scritto"
+  }
+}

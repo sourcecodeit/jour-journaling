@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jour - Il tuo diario personale</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <!-- AI Loading Bar -->
+    <div id="ai-loading-bar" class="ai-loading-bar hidden">
+        <div class="ai-loading-progress"></div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="password-modal" class="password-modal">
+        <div class="password-modal-content">
+            <h2>Inserisci la password</h2>
+            <p>I tuoi dati sono protetti da crittografia AES-256</p>
+            <form id="password-form">
+                <input 
+                    type="password" 
+                    id="password-input" 
+                    placeholder="Password" 
+                    required
+                    autocomplete="current-password"
+                >
+                <button type="submit" id="password-submit">Accedi</button>
+            </form>
+            <div id="password-error" class="password-error"></div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="app-icon">
+                    <img src="jour_icon.png" alt="Jour" class="sidebar-icon">
+                </div>
+                <button id="new-entry-btn" class="new-entry-btn">+ Nuova Entry</button>
+            </div>
+            
+            <div class="entries-list">
+                <div id="dates-list" class="dates-list">
+                    <!-- Le date verranno caricate dinamicamente -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="editor-header">
+                <div class="current-date">
+                    <span id="current-date"></span>
+                </div>
+                <div class="header-controls">
+                    <div class="mode-controls">
+                        <button id="ai-assistant-btn" class="mode-btn" title="Chiedi all'assistente AI (⌘+D)">
+                            <i class="ph ph-robot mode-icon"></i>
+                        </button>
+                        <button id="dark-mode-toggle" class="mode-btn" title="Attiva/Disattiva modalità scura">
+                            <i class="ph ph-moon mode-icon"></i>
+                        </button>
+                        <button id="zen-mode-toggle" class="mode-btn" title="Attiva/Disattiva modalità zen">
+                            <i class="ph ph-flower-lotus mode-icon"></i>
+                        </button>
+                    </div>
+                    <div class="entry-info">
+                        <span id="save-status" class="save-status"></span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="editor-container">
+                <textarea 
+                    id="entry-editor" 
+                    class="entry-editor" 
+                    placeholder="Inizia a scrivere la tua entry..."
+                    spellcheck="true"
+                ></textarea>
+            </div>
+
+            <footer class="editor-footer">
+                <div class="word-count">
+                    <span id="char-count">0</span> caratteri
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- AI Response Balloon -->
+    <div id="ai-balloon" class="ai-balloon hidden">
+        <div class="ai-balloon-header">
+            <span class="ai-balloon-title">Jour</span>
+            <button id="ai-balloon-close" class="ai-balloon-close">
+                <i class="ph ph-x"></i>
+            </button>
+        </div>
+        <div class="ai-balloon-content">
+            <div id="ai-response-text"></div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
